@@ -35,7 +35,7 @@ model User {
 
 model CyclingProduct {
   id              Int       @id @default(autoincrement())
-  articleNumber   String    @unique @map("article_number") @db.VarChar(32)
+  articleNumber   String    @unique @map("article_number") @db.VarChar(12)
   name            String    @db.VarChar(100)
   description     String?   @db.Text
   stock           Int       @default(0)

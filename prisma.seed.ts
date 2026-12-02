@@ -71,10 +71,10 @@ const passwordHash = await bcrypt.hash('Rootmiun123!', 10);
 
   // Lägger till cykelprodukter
   await prisma.cyclingProduct.upsert({
-    where: { articleNumber: 'CYK-1001' },
+    where: { articleNumber: 'LAN-COL-001' },
     update: {},
     create: {
-      articleNumber: 'CYK-1001',
+      articleNumber: 'LAN-COL-001',
       name: 'Colnago V4R',
       description: 'Landsvägscykel med kolfiberram och elektronisk växling, storlek 56.',
       stock: 2,
@@ -87,10 +87,10 @@ const passwordHash = await bcrypt.hash('Rootmiun123!', 10);
   });
 
   await prisma.cyclingProduct.upsert({
-    where: { articleNumber: 'RES-1002' },
+    where: { articleNumber: 'RES-SHI-001' },
     update: {},
     create: {
-      articleNumber: 'RES-1002',
+      articleNumber: 'RES-SHI-001',
       name: 'Shimano Deore Bakväxel 10-delad',
       description: 'Slitstark bakväxel för MTB och trekkingcyklar.',
       stock: 34,
@@ -103,10 +103,10 @@ const passwordHash = await bcrypt.hash('Rootmiun123!', 10);
   });
 
   await prisma.cyclingProduct.upsert({
-    where: { articleNumber: 'TIL-1003' },
+    where: { articleNumber: 'TIL-POC-001' },
     update: {},
     create: {
-      articleNumber: 'TIL-1003',
+      articleNumber: 'TIL-POC-001',
       name: 'POC MIPS Cykelhjälm',
       description: 'Ventilerad cykelhjälm med MIPS-rotationsskydd, storlek M.',
       stock: 19,
