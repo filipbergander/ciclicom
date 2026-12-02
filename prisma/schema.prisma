@@ -15,17 +15,17 @@ datasource db {
 }
 
 enum Role {
-  admin
-  lager
-  kontor
+  Admin
+  Lager
+  Kontor
 }
 
 model User {
-  id              Int              @id @default(autoincrement())
+  id              String           @id @default(uuid())
   name            String           @db.VarChar(64)
   email           String           @unique @db.VarChar(64)
   password_hash   String           @db.VarChar(255)
-  role            Role             @default(lager)
+  role            Role             @default(Lager)
   created_at      DateTime         @default(now()) @map("created_at")
   updated_at      DateTime         @updatedAt @map("updated_at")
   updatedProducts CyclingProduct[]
@@ -34,30 +34,30 @@ model User {
 }
 
 model CyclingProduct {
-  id               Int       @id @default(autoincrement())
-  articleNumber    String    @unique @map("article_number") @db.VarChar(32)
-  name             String    @db.VarChar(100)
-  description      String?   @db.Text
-  stock         Int       @default(0)
-  price            Decimal   @db.Decimal(10, 2)
+  id              Int       @id @default(autoincrement())
+  articleNumber   String    @unique @map("article_number") @db.VarChar(32)
+  name            String    @db.VarChar(100)
+  description     String?   @db.Text
+  stock           Int       @default(0)
+  price           Decimal   @db.Decimal(10, 2)
   storageLocation String    @map("storage_location") @db.VarChar(6)
-  supplier         String    @db.VarChar(64)
-  created_at       DateTime  @default(now()) @map("created_at")
-  updated_at       DateTime  @updatedAt @map("updated_at")
-  updatedById      Int?      @map("updated_by_id")
-  updatedBy        User?     @relation(fields: [updatedById], references: [id], onDelete: SetNull)
-  categoryId       Int?      @map("category_id")
-  category         Category? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  supplier        String    @db.VarChar(64)
+  created_at      DateTime  @default(now()) @map("created_at")
+  updated_at      DateTime  @updatedAt @map("updated_at")
+  updatedById     String?   @map("updated_by_id")
+  updatedBy       User?     @relation(fields: [updatedById], references: [id], onDelete: SetNull)
+  categoryId      Int?      @map("category_id")
+  category        Category? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
 
   @@map("cycling_products")
 }
 
 model Category {
-  id               Int               @id @default(autoincrement())
-  name             String            @unique @db.VarChar(64)
-  created_at       DateTime          @default(now()) @map("created_at")
-  updated_at       DateTime          @updatedAt @map("updated_at")
-  cyclingProducts  CyclingProduct[]
+  id              Int              @id @default(autoincrement())
+  name            String           @unique @db.VarChar(64)
+  created_at      DateTime         @default(now()) @map("created_at")
+  updated_at      DateTime         @updatedAt @map("updated_at")
+  cyclingProducts CyclingProduct[]
 
   @@map("categories")
 }

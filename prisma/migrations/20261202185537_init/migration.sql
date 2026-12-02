@@ -1,13 +1,13 @@
 -- CreateEnum
-CREATE TYPE "Role" AS ENUM ('admin', 'lager', 'kontor');
+CREATE TYPE "Role" AS ENUM ('Admin', 'Lager', 'Kontor');
 
 -- CreateTable
 CREATE TABLE "users" (
-    "id" SERIAL NOT NULL,
+    "id" TEXT NOT NULL,
     "name" VARCHAR(64) NOT NULL,
     "email" VARCHAR(64) NOT NULL,
     "password_hash" VARCHAR(255) NOT NULL,
-    "role" "Role" NOT NULL DEFAULT 'lager',
+    "role" "Role" NOT NULL DEFAULT 'Lager',
     "created_at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updated_at" TIMESTAMP(3) NOT NULL,
 
@@ -26,7 +26,7 @@ CREATE TABLE "cycling_products" (
     "supplier" VARCHAR(64) NOT NULL,
     "created_at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updated_at" TIMESTAMP(3) NOT NULL,
-    "updated_by_id" INTEGER,
+    "updated_by_id" TEXT,
     "category_id" INTEGER,
 
     CONSTRAINT "cycling_products_pkey" PRIMARY KEY ("id")
