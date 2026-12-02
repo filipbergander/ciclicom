@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import { Controller, Get, Post, Put, Body, Patch, Param, Delete, ParseIntPipe } from '@nestjs/common';
 import { CyclingProductsService } from './cycling-products.service';
 import { CreateCyclingProductDto } from './dto/create-cycling-product.dto';
 import { UpdateCyclingProductDto } from './dto/update-cycling-product.dto';
@@ -18,14 +18,20 @@ export class CyclingProductsController {
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
+  findOne(@Param('id', ParseIntPipe) id: string) {
     return this.cyclingProductsService.findOne(+id);
   }
-
-  @Patch(':id')
-  update(@Param('id') id: string, @Body() updateCyclingProductDto: UpdateCyclingProductDto) {
-    return this.cyclingProductsService.update(+id, updateCyclingProductDto);
+  
+  // Uppdaterar cykelprodukt
+  @Put(':id')
+  replace(@Param('id', ParseIntPipe) id: number, @Body() updateCyclingProductDto: UpdateCyclingProductDto) {
+    return this.cyclingProductsService.update(id, updateCyclingProductDto);
   }
+/*
+  @Patch(':id')
+  update(@Param('id', ParseIntPipe) id: string, @Body() updateCyclingProductDto: UpdateCyclingProductDto) {
+    return this.cyclingProductsService.update(+id, updateCyclingProductDto);
+  }*/
 
   @Delete(':id')
   remove(@Param('id') id: string) {

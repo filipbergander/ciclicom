@@ -37,8 +37,8 @@ model CyclingProduct {
   id              Int       @id @default(autoincrement())
   articleNumber   String    @unique @map("article_number") @db.VarChar(12)
   name            String    @db.VarChar(100)
-  description     String?   @db.Text
-  stock           Int       @default(0)
+  description     String?   @db.Text()
+  stock           Int?       @default(0)
   price           Decimal   @db.Decimal(10, 2)
   storageLocation String    @map("storage_location") @db.VarChar(6)
   supplier        String    @db.VarChar(64)
