@@ -18,8 +18,8 @@ export class CyclingProductsController {
   }
 // Hämtar en specifik cykelprodukt genom id
   @Get(':id')
-  findOne(@Param('id', ParseIntPipe) id: string) {
-    return this.cyclingProductsService.findOne(+id);
+  findOne(@Param('id', ParseIntPipe) id: number) {
+    return this.cyclingProductsService.findOne(id);
   }
   
   // Uppdaterar en specifik cykelprodukt
