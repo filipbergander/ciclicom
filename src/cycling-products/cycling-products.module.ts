@@ -8,14 +8,4 @@ import { PrismaService } from '../prisma/prisma.service';
   providers: [CyclingProductsService, PrismaService],
 })
 export class CyclingProductsModule {
-  id: number;
-  articleNumber: string;
-  name: string
-  description: string;
-  stock: number;
-  price: number;
-  storageLocation: string;
-  supplier: string;
-  createdAt: Date;
-  updatedAt: Date;
 }
