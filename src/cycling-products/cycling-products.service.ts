@@ -90,9 +90,24 @@ export class CyclingProductsService {
     return cyclingProduct;
   }
 
-  update(id: number, updateCyclingProductDto: UpdateCyclingProductDto) {}
+  // Uppdaterar en specifik cykelprodukt genom ID
+  async update(id: number, updateCyclingProductDto: UpdateCyclingProductDto) {
+    // Försöker först hämta produkten genom angivet id, kastar annars felmdeddelande
+    await this.findOne(id);
 
-// Tar bort en specifik cykelprodukt från databasen genom id
+    const updatedProduct = await this.prismaService.cyclingProduct.update({
+      where: { id },
+      data: updateCyclingProductDto,
+    });
+
+    // Respons tillbaka med lyckat-meddelande
+    return {
+      message: `Cykelprodukten med id ${id} uppdaterades`,
+      cyclingProduct: updatedProduct,
+    };
+  }
+
+  // Tar bort en specifik cykelprodukt från databasen genom id
   async remove(id: number) {
     // Försöker först hämta produkten genom angivet id, kastar annars felmdeddelande
     await this.findOne(id);
