@@ -13,6 +13,7 @@ import * as bcrypt from 'bcryptjs';
 export class UsersService {
   constructor(private readonly prismaService: PrismaService) {}
 
+  // Sparar de fält som man enbart ska kunna se i en respons, inte lösenordet
   private readonly userSelect = {
     id: true,
     name: true,
@@ -53,12 +54,15 @@ export class UsersService {
       throw error;
     }
   }
+
   // Hämtar alla användare
   findAll() {
     return this.prismaService.user.findMany({
       select: this.userSelect,
+      orderBy: { name: 'asc' }, // Stigande ordning på namnet
     });
   }
+
   // Hittar en specifik användare genom id
   async findOne(id: string) {
     const user = await this.prismaService.user.findUnique({
@@ -72,14 +76,25 @@ export class UsersService {
     }
     return user;
   }
+
   // Uppdaterar en specifik användare
   async update(id: string, updateUserDto: UpdateUserDto) {
     await this.findOne(id); // Kontrollera om användaren finns innan uppdatering
+
+    // Validerar lösenordet om det skickas med
+    const { password, ...userData } = updateUserDto;
+    const data: Prisma.UserUpdateInput = { ...userData };
+
+    // Om lösenordet skickas med i uppdateringen, hashas det innan det sparas
+    if (password) {
+      data.password_hash = await bcrypt.hash(password, 10);
+    }
+
     try {
       // Uppdaterar användaren genom uuid, skickar inte med lösenordet i responsen
       return await this.prismaService.user.update({
         where: { id },
-        data: updateUserDto,
+        data,
         select: this.userSelect,
       });
     } catch (error) {
