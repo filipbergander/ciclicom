@@ -30,7 +30,7 @@ export class UsersController {
   // Hämtar en specifik användare genom id
   @Get(':id')
   findOne(@Param('id') id: string) {
-    return this.usersService.findOne(+id);
+    return this.usersService.findOne(id);
   }
 
   // Uppdaterar en specifik användare
