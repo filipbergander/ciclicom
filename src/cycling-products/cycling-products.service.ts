@@ -92,7 +92,21 @@ export class CyclingProductsService {
 
   update(id: number, updateCyclingProductDto: UpdateCyclingProductDto) {}
 
-  remove(id: number) {}
+// Tar bort en specifik cykelprodukt från databasen genom id
+  async remove(id: number) {
+    // Försöker först hämta produkten genom angivet id, kastar annars felmdeddelande
+    await this.findOne(id);
+    // Raderar produkten genom id
+    const deletedProduct = await this.prismaService.cyclingProduct.delete({
+      where: { id },
+    });
+
+    // Respons tillbaka med meddelande
+    return {
+      message: `Cykelprodukten med id ${id} raderades`,
+      cyclingProduct: deletedProduct,
+    };
+  }
 
   // Skapar ett unikt artikelnummer till cykelprodukter, så kallat SKU (stock keeping unit), baserat på kategorin och leverantören
   private async generateSkuNumber(
