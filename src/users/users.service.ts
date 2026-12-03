@@ -7,37 +7,63 @@ import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
 import { PrismaService } from '../prisma/prisma.service';
 import { Prisma } from '@prisma/client';
+import * as bcrypt from 'bcryptjs';
 
 @Injectable()
 export class UsersService {
   constructor(private readonly prismaService: PrismaService) {}
 
-  async create(createUserDto: CreateUserDto) {}
+  private readonly userSelect = {
+    id: true,
+    name: true,
+    email: true,
+    role: true,
+    created_at: true,
+    updated_at: true,
+  };
 
+  // Skapar en ny användare
+  async create(createUserDto: CreateUserDto) {
+    // Hämtar ut det riktiga lösenordet innan det hashas
+    const { password, ...userData } = createUserDto;
+
+    // Hashar lösenordet innan det sparas till password_hash i databasen
+    const password_hash = await bcrypt.hash(password, 10);
+
+    // Provar skapa användare
+    try {
+      return await this.prismaService.user.create({
+        data: {
+          ...userData,
+          password_hash,
+        },
+        // skickar inte med lösenordet i responsen om man lyckas skapa användaren
+        select: this.userSelect,
+      });
+    } catch (error) {
+      // Felhantering
+      if (
+        error instanceof Prisma.PrismaClientKnownRequestError &&
+        error.code === 'P2002'
+      ) {
+        throw new ConflictException(
+          'Användare med den här eposten finns redan...',
+        );
+      }
+      throw error;
+    }
+  }
+  // Hämtar alla användare
   findAll() {
     return this.prismaService.user.findMany({
-      select: {
-        id: true,
-        name: true,
-        email: true,
-        role: true,
-        created_at: true,
-        updated_at: true,
-      },
+      select: this.userSelect,
     });
   }
-
+  // Hittar en specifik användare genom id
   async findOne(id: string) {
     const user = await this.prismaService.user.findUnique({
       where: { id: id },
-      select: {
-        id: true,
-        name: true,
-        email: true,
-        role: true,
-        created_at: true,
-        updated_at: true,
-      },
+      select: this.userSelect,
     });
     if (!user) {
       throw new NotFoundException(
@@ -46,8 +72,41 @@ export class UsersService {
     }
     return user;
   }
+  // Uppdaterar en specifik användare
+  async update(id: string, updateUserDto: UpdateUserDto) {
+    await this.findOne(id); // Kontrollera om användaren finns innan uppdatering
+    try {
+      // Uppdaterar användaren genom uuid, skickar inte med lösenordet i responsen
+      return await this.prismaService.user.update({
+        where: { id },
+        data: updateUserDto,
+        select: this.userSelect,
+      });
+    } catch (error) {
+      // Felhantering om man försöker ändra eposten till en som redan finns i databasen
+      if (
+        error instanceof Prisma.PrismaClientKnownRequestError &&
+        error.code === 'P2002'
+      ) {
+        throw new ConflictException(
+          `En användare med samma e-postadress finns redan.`,
+        );
+      }
+      throw error;
+    }
+  }
 
-  async update(id: number, updateUserDto: UpdateUserDto) {}
+  // Tar bort en specifik användare
+  async remove(id: string) {
+    await this.findOne(id); // Kontrollera om användaren finns innan borttagning
 
-  async remove(id: number) {}
+    // Tar bort genom uuid
+    const deletedUser = await this.prismaService.user.delete({
+      where: { id },
+    });
+    // Skickar bara med namnet i responsen när användaren har tagits bort
+    return {
+      message: `Användaren ${deletedUser.name} har tagits bort.`,
+    };
+  }
 }
