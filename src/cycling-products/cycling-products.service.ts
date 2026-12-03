@@ -72,7 +72,12 @@ export class CyclingProductsService {
 
   // Hämtar alla cykelprodukterna via findMany metoden i Prisma
   findAll() {
-    return this.prismaService.cyclingProduct.findMany();
+    return this.prismaService.cyclingProduct.findMany({
+      orderBy: { name: 'asc' }, // Sorterar cykelprodukterna i alfabetisk ordning
+      include: {
+        category: { select: { id: true, name: true } }, // Hämtar kategorin som cykelprodukten är kopplad till
+      },
+    })
   }
 
   // Hämtar en specifik cykelprodukt genom ID
@@ -102,7 +107,7 @@ export class CyclingProductsService {
 
     // Respons tillbaka med lyckat-meddelande
     return {
-      message: `Cykelprodukten med id ${id} uppdaterades`,
+      message: `Cykelprodukten uppdaterades!`,
       cyclingProduct: updatedProduct,
     };
   }
@@ -118,7 +123,7 @@ export class CyclingProductsService {
 
     // Respons tillbaka med meddelande
     return {
-      message: `Cykelprodukten med id ${id} raderades`,
+      message: `Cykelprodukten med namnet ${deletedProduct.name} raderades`,
       cyclingProduct: deletedProduct,
     };
   }
