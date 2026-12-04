@@ -77,6 +77,13 @@ export class UsersService {
     return user;
   }
 
+  // Hittar en specifik användare genom epost, för autentisering
+  async findByEmail(email: string) {
+    return this.prismaService.user.findUnique({
+      where: { email: email },
+    });
+  }
+
   // Uppdaterar en specifik användare
   async update(id: string, updateUserDto: UpdateUserDto) {
     await this.findOne(id); // Kontrollera om användaren finns innan uppdatering

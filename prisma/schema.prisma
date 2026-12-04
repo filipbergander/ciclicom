@@ -59,7 +59,7 @@ model CyclingProduct {
 model Category {
   id              Int              @id @default(autoincrement())
   name            String           @unique @db.VarChar(64)
-  created_at      DateTime         @default(now()) @map("created_at")
+  created_at      DateTime         @default(now()) 
   updated_at      DateTime         @updatedAt @map("updated_at")
   cyclingProducts CyclingProduct[]
 
