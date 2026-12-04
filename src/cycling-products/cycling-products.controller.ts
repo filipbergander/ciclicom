@@ -3,6 +3,7 @@ import { CyclingProductsService } from './cycling-products.service';
 import { CreateCyclingProductDto } from './dto/create-cycling-product.dto';
 import { UpdateCyclingProductDto } from './dto/update-cycling-product.dto';
 import {AuthGuard} from '../auth/auth.guard';
+import { RoleGuard } from '../auth/role.guard';
 
 @UseGuards(AuthGuard)
 @Controller('cycling-products')
@@ -29,7 +30,8 @@ export class CyclingProductsController {
   replace(@Param('id', ParseIntPipe) id: number, @Body() updateCyclingProductDto: UpdateCyclingProductDto) {
     return this.cyclingProductsService.update(id, updateCyclingProductDto);
   }
-// Tar bort en specifik cykelprodukt
+// Tar bort en specifik cykelprodukt, bara admin som har tillgång till route för att deleta
+  @UseGuards(RoleGuard) 
   @Delete(':id')
   remove(@Param('id', ParseIntPipe) id: number) {
     return this.cyclingProductsService.remove(id);
