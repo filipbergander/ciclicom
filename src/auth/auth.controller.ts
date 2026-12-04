@@ -34,8 +34,22 @@ export class AuthController {
 
 // Returnerar meddelande och användarobjektet (utan lösenordet!)
     return {
-      message: 'Inloggning lyckad',
+      message: 'Inloggning lyckad!',
       user,
+    };
+  }
+
+  // Tar bort token i cookies och loggar ut användaren
+  @Post('logout')
+  @HttpCode(HttpStatus.OK)
+  async logout(@Res({ passthrough: true }) res: Response) {
+
+    // Tar bort token från cookies
+    res.clearCookie('access_token');
+
+    // Returnerar responsmeddelandet
+    return {
+      message: 'Du loggades ut!',
     };
   }
 }
