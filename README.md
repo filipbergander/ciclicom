@@ -1,7 +1,7 @@
 # Projektuppgift | Fullstack-utveckling med ramverk DT193G
 
-## REST-webbtjänst 
-Webbtjänsten är skapad genom backend-ramverket [NestJS](https://nestjs.com/), ORM-verktyget [Prisma](https://www.prisma.io/) och databashanteraren PostgreSQL i [Supabase](https://supabase.com/).  
+## Företaget Ciclicom - REST-webbtjänst 
+Webbtjänsten är skapad genom backend-ramverket [NestJS](https://nestjs.com/), ORM-verktyget [Prisma](https://www.prisma.io/) och databashanteraren PostgreSQL i [Supabase](https://supabase.com/).
 API:et är publicerat via hosten [Render](https://render.com/).
 
 Webbtjänsten skapades med syfte att hantera lagersaldo, cykelprodukter, kategorier och användare (anställda) för företaget Ciclicom. Funktionalitet för CRUD har implementerats för cykelprodukterna, kategorier, användare samt inloggning via JWT-token i `HttpOnly`-cookie samt auktorisering av rollerna Admin, Lager och Kontor.
@@ -25,10 +25,16 @@ Liveversion av API:et finns tillgänglig på: https://ciclicom.onrender.com/
 **OBS:** Render-hosten och webbtjänsten går ned i viloläge efter 15 minuters inaktivitet, eftersom det är en gratisversion jag använder. Detta innebär att det första anropet kan ta lite tid, ca 1 min, innan servern vaknar till liv. 
 
 ## Installation och körning via localhost
-- Klona ner repot ```git clone https://github.com/filipbergander/ciclicom.git```  
- och installera NPM-paket: ```npm install```  
+Klona ner repot 
+```
+git clone https://github.com/filipbergander/ciclicom.git
+```  
+ Installera NPM-paket: 
+ ```
+ npm install
+ ```  
 
-- Skapa en ``.env``-fil i projektets rotkatalog med:
+Skapa en ``.env``-fil i projektets rotkatalog med:
 ```
 DATABASE_URL="postgresql://postgres.[DITT_PROJEKT]:[DITT_LÖSENORD]@aws-0-eu-north-1.pooler.supabase.com:6543/postgres?pgbouncer=true"  
 
@@ -40,13 +46,13 @@ FRONTEND_URL="DIN_FRONTEND_WEBBPLATS_URL"
 ```
 *En `.env.sample`-fil skapades även i källkoden för att demonstrera anslutningssträngarna, vilka du sedan hittar under ditt egna Supabase-konto. Kopiera filen och byt namn till `.env` och utgå från den.*
 
-- Lägg till Prisma-klienten och synkronisera sedan med databasmodellen:
+Lägg till Prisma-klienten och synkronisera sedan med databasmodellen:
 ```
 npx prisma generate
 npx prisma migrate deploy
 ```
 
-- Starta den lokala utvecklingsservern:
+Starta den lokala utvecklingsservern:
 ```
 npm run start:dev
 ```  
