@@ -1,8 +1,10 @@
-import { Controller, Get, Post, Put, Body, Param, Delete, ParseIntPipe } from '@nestjs/common';
+import { Controller, Get, Post, Put, Body, Param, Delete, ParseIntPipe, UseGuards } from '@nestjs/common';
 import { CyclingProductsService } from './cycling-products.service';
 import { CreateCyclingProductDto } from './dto/create-cycling-product.dto';
 import { UpdateCyclingProductDto } from './dto/update-cycling-product.dto';
+import {AuthGuard} from '../auth/auth.guard';
 
+@UseGuards(AuthGuard)
 @Controller('cycling-products')
 export class CyclingProductsController {
   constructor(private readonly cyclingProductsService: CyclingProductsService) {}
