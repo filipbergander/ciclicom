@@ -13,6 +13,7 @@ import { CategoryService } from './categories.service';
 import { CreateCategoryDto } from './dto/create-category.dto';
 import { UpdateCategoryDto } from './dto/update-category.dto';
 import {AuthGuard} from '../auth/auth.guard';
+import { RoleGuard } from '../auth/role.guard';
 
 @UseGuards(AuthGuard)
 @Controller('categories')
@@ -43,6 +44,7 @@ export class CategoriesController {
     return this.categoriesService.update(id, updateCategoryDto);
   }
   // Tar bort en specifik kategori
+  @UseGuards(RoleGuard)
   @Delete(':id')
   remove(@Param('id', ParseIntPipe) id: number) {
     return this.categoriesService.remove(id);
