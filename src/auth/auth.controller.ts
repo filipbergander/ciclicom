@@ -5,10 +5,14 @@ import {
   HttpStatus,
   Res,
   Body,
+  UseGuards,
+  Get,
+  Req,
 } from '@nestjs/common';
 import { AuthService } from './auth.service';
 import { LoginDto } from './dto/login.dto';
 import type { Response } from 'express';
+import { AuthGuard } from './auth.guard';
 
 @Controller('auth')
 export class AuthController {
@@ -32,7 +36,7 @@ export class AuthController {
       maxAge: 10 * 60 * 60 * 1000, // 10 timmar
     });
 
-// Returnerar meddelande och användarobjektet (utan lösenordet!)
+    // Returnerar meddelande och användarobjektet (utan lösenordet!)
     return {
       message: 'Inloggning lyckad!',
       user,
@@ -43,7 +47,6 @@ export class AuthController {
   @Post('logout')
   @HttpCode(HttpStatus.OK)
   async logout(@Res({ passthrough: true }) res: Response) {
-
     // Tar bort token från cookies
     res.clearCookie('access_token');
 
@@ -51,5 +54,13 @@ export class AuthController {
     return {
       message: 'Du loggades ut!',
     };
+  }
+
+  // Hämtar användarens info, den som är inloggad via jwt-tokenet i cookies och payload
+  @UseGuards(AuthGuard)
+  @Get('profile')
+  getUserProfile(@Req() req: any) {
+    // Plockar ut användarobjektet genom payloaden som skapades med jwt-tokenet
+    return req.user;
   }
 }
