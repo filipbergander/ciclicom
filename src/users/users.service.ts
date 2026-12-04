@@ -33,14 +33,15 @@ export class UsersService {
 
     // Provar skapa användare
     try {
-      return await this.prismaService.user.create({
-        data: {
-          ...userData,
-          password_hash,
-        },
+      const newUser = await this.prismaService.user.create({
+        data: { ...userData, password_hash },
+
         // skickar inte med lösenordet i responsen om man lyckas skapa användaren
         select: this.userSelect,
       });
+      // Lyckat meddelande om användaren skapades
+      return { message: 'Ny användare skapades!', user: newUser };
+      
     } catch (error) {
       // Felhantering
       if (
